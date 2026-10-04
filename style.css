@@ -1,0 +1,515 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background: #181818;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   PAGE SYSTEM
+========================================= */
+
+.page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+.hidden {
+
+    display: none !important;
+}
+
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.home-box {
+
+    width: min(90%, 500px);
+
+    background: #242424;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+
+.home-box h1 {
+
+    font-size: 32px;
+
+    margin-bottom: 10px;
+}
+
+
+.subtitle {
+
+    color: #bbb;
+
+    margin-bottom: 30px;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.input-group {
+
+    text-align: left;
+
+    margin-bottom: 20px;
+}
+
+
+.input-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+
+.input-group input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 2px solid #444;
+
+    border-radius: 8px;
+
+    background: #111;
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+.input-group input:focus {
+
+    border-color: white;
+}
+
+
+.input-group input::placeholder {
+
+    color: #777;
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+#nameError {
+
+    color: #ff6b6b;
+
+    min-height: 20px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: black;
+
+    padding: 12px 28px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+button:hover {
+
+    background: #ddd;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   GAME
+========================================= */
+
+.game {
+
+    text-align: center;
+
+    width: 100%;
+}
+
+
+.game h1 {
+
+    margin-bottom: 8px;
+}
+
+
+#turn {
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   PLAYERS + BOARD
+========================================= */
+
+.players-container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+}
+
+
+/* =========================================
+   BOARD
+========================================= */
+
+#board {
+
+    width: min(75vw, 640px);
+
+    height: min(75vw, 640px);
+
+    display: grid;
+
+    grid-template-columns: repeat(8, 1fr);
+
+    grid-template-rows: repeat(8, 1fr);
+
+    border: 5px solid #111;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   SQUARES
+========================================= */
+
+.square {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: clamp(28px, 6vw, 55px);
+
+    cursor: pointer;
+
+    user-select: none;
+
+    position: relative;
+}
+
+
+.light {
+
+    background: #94dea3;
+}
+
+
+.dark {
+
+    background: #1d8a08;
+}
+
+
+/* =========================================
+   PIECES
+========================================= */
+
+.white-piece {
+
+    color: white;
+
+    text-shadow:
+        0 0 2px black,
+        1px 1px 2px black,
+        -1px -1px 2px black;
+}
+
+
+.black-piece {
+
+    color: black;
+
+    text-shadow:
+        0 0 1px white;
+}
+
+
+/* =========================================
+   SELECTED PIECE
+========================================= */
+
+.selected {
+
+    outline: 4px solid yellow;
+
+    outline-offset: -4px;
+}
+
+
+/* =========================================
+   LEGAL MOVES
+========================================= */
+
+.possible {
+
+    box-shadow:
+        inset 0 0 0 5px
+        rgba(255, 255, 0, 0.55);
+}
+
+
+/* =========================================
+   CAPTURED PIECES BOX
+========================================= */
+
+.captured-box {
+
+    width: 130px;
+
+    min-height: 190px;
+
+    background: #242424;
+
+    border-radius: 10px;
+
+    padding: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    align-items: center;
+}
+
+
+.captured-box h3 {
+
+    font-size: 15px;
+
+    margin-bottom: 6px;
+
+    word-break: break-word;
+}
+
+
+.captured-title {
+
+    font-size: 12px;
+
+    color: #999;
+
+    margin-bottom: 10px;
+}
+
+
+#whiteCaptured,
+#blackCaptured {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 2px;
+
+    font-size: 30px;
+}
+
+
+/* =========================================
+   RESET BUTTON
+========================================= */
+
+#reset {
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   WINNER PAGE
+========================================= */
+
+.winner-box {
+
+    width: min(90%, 500px);
+
+    background: #242424;
+
+    padding: 50px 30px;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+
+.trophy {
+
+    font-size: 70px;
+
+    margin-bottom: 15px;
+}
+
+
+#winnerText {
+
+    font-size: 36px;
+
+    margin-bottom: 10px;
+}
+
+
+.winner-box p {
+
+    color: #bbb;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .players-container {
+
+        flex-direction: column;
+    }
+
+
+    .captured-box {
+
+        width: min(90vw, 640px);
+
+        min-height: 60px;
+
+        flex-direction: row;
+
+        justify-content: flex-start;
+
+        gap: 10px;
+    }
+
+
+    .captured-title {
+
+        margin: 0;
+    }
+
+
+    #whiteCaptured,
+    #blackCaptured {
+
+        justify-content: flex-start;
+    }
+
+
+    #board {
+
+        width: 90vw;
+
+        height: 90vw;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .home-box {
+
+        padding: 25px 20px;
+    }
+
+
+    .home-box h1 {
+
+        font-size: 25px;
+    }
+
+
+    #winnerText {
+
+        font-size: 28px;
+    }
+}

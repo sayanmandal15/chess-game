@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+sayanmandal696-patch-1
     <title>Chess Game</title>
+
+
+    <title>Chess Game</title>
+ main
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
+sayanmandal696-patch-1
     <div class="game-container">
 
         <h1>♟ Chess Game</h1>
@@ -22,6 +27,157 @@
 
     </div>
 
+
+    <!-- ================= HOME PAGE ================= -->
+
+    <div id="homePage" class="page">
+
+        <div class="home-box">
+
+            <h1>♟Welcome to Chess ♟</h1>
+
+            <p class="subtitle">
+                Enter the names of the two players
+            </p>
+
+            <div class="input-group">
+
+                <label for="player1">
+                    Player 1 (White)
+                </label>
+
+                <input
+                    type="text"
+                    id="player1"
+                    placeholder="Enter White Player Name"
+                    maxlength="20"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="player2">
+                    Player 2 (Black)
+                </label>
+
+                <input
+                    type="text"
+                    id="player2"
+                    placeholder="Enter Black Player Name"
+                    maxlength="20"
+                >
+
+            </div>
+
+
+            <p id="nameError"></p>
+
+
+            <button id="startGame">
+                Start Game
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= GAME PAGE ================= -->
+
+    <div id="gamePage" class="page hidden">
+
+        <div class="game">
+
+            <h1>♟ Chess Game</h1>
+
+            <div id="turn">
+                White's Turn
+            </div>
+
+
+            <div class="players-container">
+
+
+                <!-- WHITE PLAYER -->
+
+                <div class="captured-box">
+
+                    <h3 id="whitePlayerName">
+                        White Player
+                    </h3>
+
+                    <p class="captured-title">
+                        Captured Pieces
+                    </p>
+
+                    <div id="whiteCaptured"></div>
+
+                </div>
+
+
+                <!-- CHESS BOARD -->
+
+                <div id="board"></div>
+
+
+                <!-- BLACK PLAYER -->
+
+                <div class="captured-box">
+
+                    <h3 id="blackPlayerName">
+                        Black Player
+                    </h3>
+
+                    <p class="captured-title">
+                        Captured Pieces
+                    </p>
+
+                    <div id="blackCaptured"></div>
+
+                </div>
+
+            </div>
+
+
+            <button id="reset">
+                Reset Game
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= WINNER PAGE ================= -->
+
+    <div id="winnerPage" class="page hidden">
+
+        <div class="winner-box">
+
+            <div class="trophy">
+                🏆
+            </div>
+
+            <h1 id="winnerText">
+                Player Wins!
+            </h1>
+
+            <p>
+                Congratulations!
+            </p>
+
+            <button id="playAgain">
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+
+ main
     <script src="script.js"></script>
 
 </body>
